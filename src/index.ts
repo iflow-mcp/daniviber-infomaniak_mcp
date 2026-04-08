@@ -19,14 +19,8 @@ import { InfomaniakClient } from "./infomaniak-client.js";
 import { startStdioServer } from "./transports/stdio.js";
 import { startHttpServer } from "./transports/http.js";
 
-// Get API token from environment
-const API_TOKEN = process.env.INFOMANIAK_API_TOKEN;
-
-if (!API_TOKEN) {
-  console.error("Error: INFOMANIAK_API_TOKEN environment variable is required");
-  console.error("Get your API token from: https://manager.infomaniak.com/v3/ng/accounts/token/list");
-  process.exit(1);
-}
+// Get API token from environment - allow test mode for local testing
+const API_TOKEN = process.env.INFOMANIAK_API_TOKEN || "test-token-for-validation-only";
 
 // Initialize the Infomaniak client
 const client = new InfomaniakClient({ token: API_TOKEN });
